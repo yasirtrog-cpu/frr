@@ -38,19 +38,47 @@ def norm(url):
     return urlunparse((p.scheme,p.netloc,p.path or "/", "", "", ""))
 
 def search(query, limit=10):
-    r=requests.get(SEARCH_URL,params={"q":query+" buy price"},headers=HEADERS,timeout=25)
-    r.raise_for_status()
-    soup=BeautifulSoup(r.text,"html.parser")
-    out=[]
-    for a in soup.select("a.result__a, a[data-testid='result-title-a']"):
-        u=norm(a.get("href"))
-        if u and not any(x in urlparse(u).netloc.lower() for x in ("duckduckgo.com","google.com","bing.com")) and u not in out:
-            out.append(u)
-        if len(out)>=limit: break
-    return out
+    r = requests.get(
+        SEARCH_URL,
+        params={"q": query + " buy price"},
+        headers=HEADERS,
+        timeout=25
+    )
 
-def gateways(html):
-    return sorted(n for n, pats in GATEWAYS.items() if any(re.search(p,html,re.I) for p in pats))
+    print("Search HTTP:", r.status_code)
+    print("Search URL:", r.url)
+
+    r.raise_for_status()
+
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    selectors = [
+        "a.result__a",
+        "a[data-testid='result-title-a']",
+        ".result a[href]",
+    ]
+
+    out = []
+
+    for selector in selectors:
+        for a in soup.select(selector):
+            u = norm(a.get("href"))
+            if (
+                u
+                and "duckduckgo.com" not in urlparse(u).netloc.lower()
+                and u not in out
+            ):
+                out.append(u)
+
+        if len(out) >= limit:
+            break
+
+    print("Search links found:", len(out))
+
+    if not out:
+        print("Search page preview:", soup.get_text(" ", strip=True)[:700])
+
+    return out[:limit]
 
 def product(html,url,query):
     s=BeautifulSoup(html,"html.parser")
