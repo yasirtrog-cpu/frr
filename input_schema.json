@@ -1,34 +1,32 @@
+
 {
-  "title": "ShopFinder Pro input",
+  "title": "ShopFinder Pro Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "searchQueries": {
-      "title": "Product names",
+      "title": "Product Names",
       "type": "array",
-      "description": "Names of products to search for.",
+      "description": "Enter product names to search for.",
       "editor": "stringList",
-      "default": [
-        "wireless headphones",
-        "USB-C charger"
-      ]
+      "default": ["iPhone 16", "Samsung Galaxy S25"]
     },
     "maxResultsPerQuery": {
-      "title": "Maximum pages per query",
+      "title": "Maximum Results Per Query",
       "type": "integer",
+      "description": "Maximum number of product pages to collect for each search query.",
       "minimum": 1,
       "maximum": 30,
       "default": 10
     },
     "maxConcurrency": {
-      "title": "Concurrent requests",
+      "title": "Maximum Concurrency",
       "type": "integer",
+      "description": "Maximum number of product pages fetched simultaneously.",
       "minimum": 1,
       "maximum": 10,
       "default": 5
     }
   },
-  "required": [
-    "searchQueries"
-  ]
+  "required": ["searchQueries"]
 }
