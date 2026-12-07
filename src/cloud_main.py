@@ -15,5 +15,5 @@ async def main():
             queries,limit,workers,lambda m:Actor.log.info(str(m))))
         for row in rows: await Actor.push_data(row)
         Actor.log.info(f"Saved {len(rows)} records to the default Dataset.")
-        if __name__ == "__main__":
+if __name__ == "__main__":
     asyncio.run(main())
