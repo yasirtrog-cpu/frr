@@ -9,4 +9,5 @@
   },
   "input": "./input_schema.json",
   "dockerfile": "./Dockerfile"
+  "output": "./output_schema.json"
 }
