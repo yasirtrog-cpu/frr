@@ -1,0 +1,34 @@
+{
+  "title": "ShopFinder Pro input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQueries": {
+      "title": "Product names",
+      "type": "array",
+      "description": "Names of products to search for.",
+      "editor": "stringList",
+      "default": [
+        "wireless headphones",
+        "USB-C charger"
+      ]
+    },
+    "maxResultsPerQuery": {
+      "title": "Maximum pages per query",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 10
+    },
+    "maxConcurrency": {
+      "title": "Concurrent requests",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 5
+    }
+  },
+  "required": [
+    "searchQueries"
+  ]
+}
