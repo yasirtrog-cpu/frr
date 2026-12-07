@@ -1,0 +1,7 @@
+{
+  "actorSpecification": 1,
+  "name": "shopfinder-pro",
+  "title": "ShopFinder Pro",
+  "version": "1.2.1",
+  "output": "./output_schema.json"
+}
