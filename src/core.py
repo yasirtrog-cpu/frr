@@ -79,7 +79,11 @@ def search(query, limit=10):
         print("Search page preview:", soup.get_text(" ", strip=True)[:700])
 
     return out[:limit]
-
+def gateways(html):
+    return sorted(
+        n for n, pats in GATEWAYS.items()
+        if any(re.search(p, html, re.I) for p in pats)
+    )
 def product(html,url,query):
     s=BeautifulSoup(html,"html.parser")
     title=None
