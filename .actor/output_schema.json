@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ShopFinder Pro Output",
+  "description": "Product search results.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Product Results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
