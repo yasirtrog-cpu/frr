@@ -1,13 +1,11 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "ShopFinder Pro Results",
-  "description": "Product search results including prices, store URLs and payment technology signals.",
-  "type": "object",
+  "title": "ShopFinder Pro Output",
+  "description": "Product search results.",
   "properties": {
     "results": {
       "type": "string",
       "title": "Product Results",
-      "description": "All products collected by the Actor.",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
     }
   }
